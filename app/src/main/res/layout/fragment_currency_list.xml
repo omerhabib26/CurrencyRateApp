@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingHorizontal="8dp"
+    tools:context=".presentation.ui.CurrencyListFragment">
+
+    <TextView
+        android:id="@+id/tvDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/last_updated_time"
+        android:ellipsize="end"
+        android:paddingVertical="8dp"
+        android:singleLine="true"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="Date: 2025-08-22" />
+
+    <TextView
+        android:id="@+id/tvBaseCurrencyCode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/base_currency_code"
+        android:ellipsize="end"
+        android:paddingVertical="8dp"
+        android:singleLine="true"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="Currency: USD" />
+
+    <TextView
+        android:id="@+id/tvLastUpdated"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/last_updated_time"
+        android:ellipsize="end"
+        android:paddingVertical="8dp"
+        android:singleLine="true"
+        android:textSize="14sp"
+        tools:text="Last Updated: 1 min ago" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRatesList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:listitem="@layout/item_currency_rate"
+            android:visibility="gone"/>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textAlignment="center"
+            android:visibility="gone"
+            tools:text="Error" />
+    </FrameLayout>
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>
